@@ -30,8 +30,8 @@ class MainActivity : Activity() {
     override fun onResume() { super.onResume(); refreshDevices() }
 
     private fun refreshDevices() {
-        val controllers = InputDevice.getDeviceIds().mapNotNull { InputDevice.getDevice(it) }
-            .filter { it.sources and (InputDevice.SOURCE_GAMEPAD or InputDevice.SOURCE_JOYSTICK) != 0 }
+        val controllers = InputDevice.getDeviceIds().toList().mapNotNull { InputDevice.getDevice(it) }
+            .filter { (it.sources and (InputDevice.SOURCE_GAMEPAD or InputDevice.SOURCE_JOYSTICK)) != 0 }
         details.text = if (controllers.isEmpty()) {
             "No se detecta un mando. Conéctalo desde Ajustes > Bluetooth y vuelve aquí."
         } else controllers.joinToString("\n\n") {
@@ -46,7 +46,7 @@ class MainActivity : Activity() {
     }
 
     override fun onGenericMotionEvent(event: MotionEvent): Boolean {
-        if (event.source and InputDevice.SOURCE_JOYSTICK == InputDevice.SOURCE_JOYSTICK) {
+        if ((event.source and InputDevice.SOURCE_JOYSTICK) == InputDevice.SOURCE_JOYSTICK) {
             val d = event.device
             val lines = mutableListOf<String>()
             d?.motionRanges?.forEach { range ->
