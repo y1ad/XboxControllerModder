@@ -1,15 +1,21 @@
-# Xbox Controller Modder (prototipo 0.1)
+# Xbox Controller Modder (v0.2)
 
-Prototipo Android sin root para detectar mandos gamepad/joystick y probar botones/ejes mientras la app está en primer plano.
+App Android sin root para probar, calibrar y remapear mandos gamepad/joystick (Xbox y similares) mientras la app está en primer plano.
 
-## Compilar en Android
-Abre esta carpeta como proyecto Gradle en AndroidIDE (o Android Studio). Usa JDK 17 o superior, Android Gradle Plugin 8.7.3 y SDK 35. Sincroniza Gradle y ejecuta `app` para generar el APK.
+## Funciones
+- **Mando**: dibujo del control en vivo (sticks, gatillos, bumpers, D-pad, ABXY), datos del dispositivo (VID/PID, ejes, batería si Android la expone), frecuencia de eventos y prueba de vibración.
+- **Ajustes**: zona muerta y sensibilidad de los sticks, invertir Y del stick derecho, intercambiar sticks. Se guardan en el dispositivo.
+- **Mapeo**: reasigna o desactiva botones (A, B, X, Y, LB, RB, L3, R3, Menú, Vista) dentro de la app.
+- **Registro**: historial de los últimos eventos de botones.
 
 ## Compilar con GitHub Actions
-Cada push a `main` compila el APK debug automáticamente. Descárgalo desde la pestaña Actions > último run > Artifacts (`XboxControllerModder-debug-apk`).
+Cada push a `main` compila el APK debug. Descárgalo desde Actions > último run > Artifacts (`XboxControllerModder-debug-apk`).
+
+## Compilar en local
+Abre la carpeta en Android Studio/AndroidIDE (JDK 17+, AGP 8.7.3, SDK 35).
 
 ## Límites
-- Este prototipo NO modifica el firmware del mando.
-- No puede reasignar botones globalmente en todas las apps/juegos.
-- Los cambios de sensibilidad solo pueden aplicarse dentro de una app que procese las entradas; Android no ofrece una API pública para reprogramar el firmware Xbox por Bluetooth.
-- Los eventos de entrada se muestran cuando esta app está en primer plano.
+- No modifica el firmware del mando.
+- No puede reasignar botones globalmente en otras apps/juegos (Android no ofrece API pública sin root).
+- Los ajustes y el mapeo solo afectan a lo que muestra esta app.
+- La vibración y la batería dependen de que Android las exponga para tu mando (por Bluetooth muchas veces no).
